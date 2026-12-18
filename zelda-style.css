@@ -1,0 +1,277 @@
+/* ---------- Theme colors ---------- */
+:root {
+  --sky-dark: #6ccbd6;   /* turquoise sky */
+  --sky-light: #eaf8f4;  /* clouds */
+  --deep: #1f7a5c;       /* Zonai green (darkened so text stays readable) */
+  --glow: #3cc79a;       /* Zonai green ring */
+  --gold: #c9a24f;       /* sandy gold of the cliffs */
+  --parchment: #f7f0d6;  /* cream of the logo lettering */
+  --ink: #2b2a22;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--sky-dark), var(--sky-light));
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  margin-top: 0;
+}
+
+a {
+  color: #8a5a00;
+  font-weight: 600;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+/* ---------- Header ---------- */
+header {
+  background-color: var(--deep);
+  padding: 40px 20px;
+  text-align: center;
+  color: #ffffff;
+  border-bottom: 4px solid var(--gold);
+}
+
+header h1 {
+  margin-bottom: 8px;
+  font-size: 2.4rem;
+  letter-spacing: 1px;
+  color: var(--parchment);
+}
+
+header p {
+  margin: 0;
+  color: #d8e6f0;
+}
+
+/* ---------- Navigation ---------- */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background-color: var(--deep);
+}
+
+nav a {
+  padding: 8px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+nav a:hover {
+  background-color: var(--gold);
+  color: var(--ink);
+}
+
+/* ---------- Layout: main + aside side by side ---------- */
+.page-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 25px auto;
+  padding: 0 20px;
+}
+
+main {
+  flex: 3;
+}
+
+aside {
+  flex: 1;
+  padding: 18px;
+  background-color: var(--deep);
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  color: #ffffff;
+}
+
+aside h3 {
+  color: var(--parchment);
+}
+
+aside a {
+  color: var(--parchment);
+}
+
+aside a:hover {
+  color: #ffffff;
+}
+
+/* ---------- Sections and articles ---------- */
+section {
+  margin-bottom: 20px;
+}
+
+article {
+  padding: 22px;
+  background-color: var(--parchment);
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+article h2,
+article h3 {
+  color: #6b4a00;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 6px;
+}
+
+/* highlighted word (use <span class="highlight">) */
+.highlight {
+  background-color: var(--glow);
+  color: var(--ink);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* ---------- Preformatted text ---------- */
+pre {
+  padding: 16px;
+  overflow-x: auto;
+  background-color: #0f3b2f;
+  border-left: 5px solid var(--glow);
+  border-radius: 6px;
+  color: var(--glow);
+  font-family: Consolas, "Courier New", monospace;
+}
+
+/* ---------- Media ---------- */
+article div {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+img,
+video {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  border: 3px solid var(--gold);
+  border-radius: 8px;
+}
+
+audio {
+  width: 100%;
+  max-width: 560px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  padding: 20px;
+  background-color: var(--deep);
+  border-top: 4px solid var(--gold);
+  color: #d8e6f0;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 750px) {
+  .page-content {
+    flex-direction: column;
+  }
+}
+
+/* ---------- Screenshot gallery grid ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.gallery img {
+  max-width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.2s;
+}
+
+.gallery img:hover {
+  transform: scale(1.03);
+}
+
+/* ---------- Click-to-view screenshots (lightbox) ---------- */
+.gallery img {
+  cursor: zoom-in;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  background-color: rgba(8, 28, 24, 0.9);
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  width: auto;
+  max-width: 92vw;
+  max-height: 85vh;
+  height: auto;
+  cursor: default;
+}
+
+.lightbox-caption {
+  margin: 0;
+  color: var(--parchment);
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  border: none;
+  background: none;
+  color: #ffffff;
+  font-size: 2.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- YouTube embed ---------- */
+iframe {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 16 / 9;
+  border: 3px solid var(--gold);
+  border-radius: 8px;
+}
