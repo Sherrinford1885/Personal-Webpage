@@ -1,6 +1,6 @@
 # Eugene Welan | Portfolio Website
 
-A beginner-friendly personal portfolio website built with plain **HTML, CSS and JavaScript**. It introduces me, my skills and my school projects, and includes a separate fan page for *The Legend of Zelda: Tears of the Kingdom*.
+A beginner-friendly personal portfolio website built with plain **HTML, CSS and JavaScript**. It introduces me, my skills and my school projects, and includes a separate fan page for *The Legend of Zelda: Tears of the Kingdom*. This is also a very good example of how the repository should not look like.
 
 **Live site:** https://your-project-name.vercel.app
 
